@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BloomCart — Floral &amp; Gift Boutique</title>
+  <meta
+    name="description"
+    content="BloomCart is a curated floral and gift boutique featuring seasonal bouquets, dried botanicals, potted orchids, and handcrafted gift hampers with live search and shopping cart."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Sticky Navigation Bar with Search & Cart Badge -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand">BloomCart</a>
+
+      <form class="search-form" role="search" id="searchForm">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search flowers, orchids, gift boxes..."
+          aria-label="Search bouquets and gifts"
+        />
+      </form>
+
+      <div class="header-actions">
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#collection">Shop</a>
+          <a href="#craft">About</a>
+        </nav>
+
+        <button
+          type="button"
+          class="cart-btn"
+          id="cartToggle"
+          aria-label="Open shopping cart"
+          aria-expanded="false"
+          aria-controls="cartDrawer"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="cart-label">Cart</span>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Showcase -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker">Same-day studio dispatch · Orders before 3 PM</p>
+          <h1>Seasonal blooms arranged by hand</h1>
+          <p class="lead">
+            Fresh market roses, long-lasting dried botanicals, sculptural white orchids,
+            and thoughtful gift hampers wrapped in natural linen paper.
+          </p>
+          <a href="#collection" class="btn-primary">Browse Collection</a>
+        </div>
+        <div class="hero-media">
+          <img
+            src="images/hero.jpg"
+            alt="Blush garden roses, white ranunculus, and eucalyptus arranged in a cream ceramic vase"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Product Collection -->
+    <section id="collection" class="collection">
+      <div class="container">
+        <div class="section-bar">
+          <div>
+            <h2>Featured Arrangements</h2>
+            <p class="section-sub" id="resultsCount">6 arrangements</p>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Filter by flower category">
+            <button type="button" class="filter-btn active" role="tab" aria-selected="true" data-category="All">All</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-category="Fresh Bouquets">Fresh Bouquets</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-category="Dried Stems">Dried Stems</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-category="Potted Plants">Potted Plants</button>
+            <button type="button" class="filter-btn" role="tab" aria-selected="false" data-category="Gift Boxes">Gift Boxes</button>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Craftsmanship / Promise -->
+    <section id="craft" class="craft">
+      <div class="container craft-grid">
+        <div class="craft-item">
+          <h3>Morning Market Sourcing</h3>
+          <p>Every bouquet is conditioned and tied from stems selected the same morning for lasting vase life.</p>
+        </div>
+        <div class="craft-item">
+          <h3>Plastic-Free Wrapping</h3>
+          <p>We finish each order with textured cotton paper, linen ribbons, and a handwritten card at no extra cost.</p>
+        </div>
+        <div class="craft-item">
+          <h3>Free Local Delivery</h3>
+          <p>Complimentary courier delivery on orders over $75, carefully packed in hydration wraps.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="brand">BloomCart</span>
+      <p>Floral &amp; Gift Boutique · Crafted with HTML, CSS Grid &amp; JavaScript</p>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Drawer -->
+  <div class="drawer-backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-header">
+      <h2>Your Bag</h2>
+      <button type="button" class="icon-close" id="cartClose" aria-label="Close shopping cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="cartItems"></div>
+
+    <div class="drawer-footer">
+      <p class="shipping-note" id="shippingNote">Add $75.00 more for free local delivery.</p>
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0.00</strong>
+      </div>
+      <button type="button" class="btn-primary btn-full" id="checkoutBtn">Place Demo Order</button>
+      <p class="order-confirm" id="orderConfirm" role="status" aria-live="polite" hidden></p>
+    </div>
+  </aside>
+
+  <!-- Subtle Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
